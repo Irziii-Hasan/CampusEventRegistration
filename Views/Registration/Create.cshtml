@@ -1,0 +1,67 @@
+﻿@model CampusEventRegistration.ViewModels.RegistrationViewModel
+
+<h2>Register for Campus Event</h2>
+
+<form asp-controller="Registration" asp-action="Create" method="post">
+
+    <div>
+        <label asp-for="StudentName"></label>
+        <input asp-for="StudentName" />
+        <span asp-validation-for="StudentName"></span>
+    </div>
+
+    <div>
+        <label asp-for="EmailAddress"></label>
+        <input asp-for="EmailAddress" />
+        <span asp-validation-for="EmailAddress"></span>
+    </div>
+
+    <div>
+        <label asp-for="ContactNumber"></label>
+        <input asp-for="ContactNumber" />
+        <span asp-validation-for="ContactNumber"></span>
+    </div>
+
+    <div>
+        <label asp-for="Event"></label>
+        <select asp-for="Event">
+            <option value="">-- Select Event --</option>
+            <option value="Technical Workshop">Technical Workshop</option>
+            <option value="Career Development Seminar">Career Development Seminar</option>
+            <option value="Coding Competition">Coding Competition</option>
+            <option value="Sports Event">Sports Event</option>
+            <option value="Cultural Festival">Cultural Festival</option>
+        </select>
+        <span asp-validation-for="Event"></span>
+    </div>
+
+    <div>
+        <label asp-for="RegistrationDate"></label>
+        <input asp-for="RegistrationDate" type="date" />
+        <span asp-validation-for="RegistrationDate"></span>
+    </div>
+
+    <div>
+        <label asp-for="NumberOfParticipants"></label>
+        <input asp-for="NumberOfParticipants" type="number" min="1" max="5" />
+        <span asp-validation-for="NumberOfParticipants"></span>
+    </div>
+
+    <div>
+        <label asp-for="ParticipationType"></label>
+        <select asp-for="ParticipationType">
+            <option value="">-- Select Participation Type --</option>
+            <option value="Individual">Individual</option>
+            <option value="Group">Group</option>
+        </select>
+        <span asp-validation-for="ParticipationType"></span>
+    </div>
+
+    <div>
+        <label asp-for="AdditionalComments"></label>
+        <textarea asp-for="AdditionalComments"></textarea>
+    </div>
+
+    <button type="submit">Submit Registration</button>
+
+</form>
