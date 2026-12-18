@@ -1,8 +1,12 @@
 ﻿@model List<CampusEventRegistration.Models.EventRegistration>
 
 <h2>Campus Event Registrations</h2>
+
 <a asp-controller="Registration" asp-action="Create">Add Registration</a>
-@if(Model.Count == 0) {<p>no registration found</p> 
+
+@if (Model.Count == 0)
+{
+    <p>No registration found.</p>
 }
 else
 {
@@ -13,40 +17,42 @@ else
                 <th>Student Name</th>
                 <th>Email</th>
                 <th>Event</th>
-                <th>Registration Date</th>
+                <th>Event Date</th>
                 <th>Participants</th>
                 <th>Actions</th>
             </tr>
         </thead>
+
         <tbody>
-            @foreach(var registration in Model)
+            @foreach (var registration in Model)
             {
                 <tr>
-                <td>@registration.RegistrationId</td>
-                <td>@registration.StudentName</td>
-                <td>@registration.EmailAddress</td>
-                <td>@registration.Event</td>
-                <td>@registration.RegistrationDate.ToShortDateString()</td>
-                <td>@registration.NumberOfParticipants</td>
-                <td>
-                    <a asp-controller="Registration"
-                        asp-action="Details"
-                        asp-route-id="@registration.RegistrationId">
-                        View Details
-                    </a>
-                        <form asp-controller="Registration"
-                              asp-action="Delete"
-                              asp-route-id="@registration.RegistrationId"
-                              method="post">
+                    <td>@registration.RegistrationId</td>
+                    <td>@registration.StudentName</td>
+                    <td>@registration.Email</td>
+                    <td>@registration.Event.EventName</td>
+                    <td>@registration.Event.EventDate.ToShortDateString()</td>
+                    <td>@registration.NumberOfParticipants</td>
 
-                            <button type="submit">Cancel Registration</button>
-
-                        </form>
-                </td>
-
-            </tr>
+                    <td>
+                        <a asp-controller="Registration"
+                           asp-action="Details"
+                           asp-route-id="@registration.RegistrationId">
+                            View Details
+                        </a>
+                        <a asp-controller="Registration"
+                           asp-action="Edit"
+                           asp-route-id="@registration.RegistrationId">
+                            Edit
+                        </a>
+                        <a asp-controller="Registration"
+                           asp-action="Delete"
+                           asp-route-id="@registration.RegistrationId">
+                            Cancel Registration
+                        </a>
+                    </td>
+                </tr>
             }
         </tbody>
     </table>
-
 }
