@@ -1,0 +1,37 @@
+﻿@model CampusEventRegistration.Models.Event
+
+<h2>Edit Event</h2>
+
+<form asp-controller="Event" asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="EventId" />
+
+    <div>
+        <label asp-for="EventName"></label>
+        <input asp-for="EventName" />
+        <span asp-validation-for="EventName"></span>
+    </div>
+
+    <div>
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description"></textarea>
+        <span asp-validation-for="Description"></span>
+    </div>
+
+    <div>
+        <label asp-for="EventDate"></label>
+        <input asp-for="EventDate" type="date" />
+        <span asp-validation-for="EventDate"></span>
+    </div>
+
+    <div>
+        <label asp-for="Venue"></label>
+        <input asp-for="Venue" />
+        <span asp-validation-for="Venue"></span>
+    </div>
+
+    <button type="submit">Save Changes</button>
+
+</form>
+
+<a asp-controller="Event" asp-action="Index">Back to Events</a>

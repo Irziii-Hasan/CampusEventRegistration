@@ -1,0 +1,26 @@
+﻿@model CampusEventRegistration.Models.EventRegistration
+
+<h2>Cancel Registration</h2>
+
+<div asp-validation-summary="All"></div>
+
+<p>Are you sure you want to cancel this registration?</p>
+
+<div>
+    <p><strong>Registration ID:</strong> @Model.RegistrationId</p>
+    <p><strong>Student Name:</strong> @Model.StudentName</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Event:</strong> @Model.Event.EventName</p>
+    <p><strong>Event Date:</strong> @Model.Event.EventDate.ToShortDateString()</p>
+    <p><strong>Participants:</strong> @Model.NumberOfParticipants</p>
+</div>
+
+<form asp-controller="Registration" asp-action="Delete" method="post">
+
+    <input type="hidden" name="id" value="@Model.RegistrationId" />
+
+    <button type="submit">Confirm Cancellation</button>
+
+    <a asp-controller="Registration" asp-action="Index">Go Back</a>
+
+</form>

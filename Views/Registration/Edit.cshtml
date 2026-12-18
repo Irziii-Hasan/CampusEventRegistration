@@ -1,0 +1,57 @@
+﻿@model CampusEventRegistration.ViewModels.RegistrationViewModel
+
+<h2>Edit Registration</h2>
+
+<form asp-controller="Registration" asp-action="Edit" method="post">
+
+    <input type="hidden" name="id" value="@ViewContext.RouteData.Values["id"]" />
+
+    <div>
+        <label asp-for="StudentName"></label>
+        <input asp-for="StudentName" />
+        <span asp-validation-for="StudentName"></span>
+    </div>
+
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <div>
+        <label asp-for="ContactNumber"></label>
+        <input asp-for="ContactNumber" />
+        <span asp-validation-for="ContactNumber"></span>
+    </div>
+
+    <div>
+        <label asp-for="EventId">Event</label>
+        <select asp-for="EventId" asp-items="Model.Events">
+            <option value="">-- Select Event --</option>
+        </select>
+        <span asp-validation-for="EventId"></span>
+    </div>
+
+    <div>
+        <label asp-for="NumberOfParticipants"></label>
+        <input asp-for="NumberOfParticipants" />
+        <span asp-validation-for="NumberOfParticipants"></span>
+    </div>
+
+    <div>
+        <label asp-for="ParticipationType"></label>
+        <input asp-for="ParticipationType" />
+        <span asp-validation-for="ParticipationType"></span>
+    </div>
+
+    <div>
+        <label asp-for="Comments"></label>
+        <textarea asp-for="Comments"></textarea>
+        <span asp-validation-for="Comments"></span>
+    </div>
+
+    <button type="submit">Save Changes</button>
+
+</form>
+
+<a asp-controller="Registration" asp-action="Index">Back to Registrations</a>

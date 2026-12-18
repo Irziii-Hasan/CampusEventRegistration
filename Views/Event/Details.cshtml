@@ -1,0 +1,32 @@
+﻿@model CampusEventRegistration.Models.Event
+
+<h2>Event Details</h2>
+
+<div>
+    <p>
+        <strong>Event ID:</strong>
+        @Model.EventId
+    </p>
+
+    <p>
+        <strong>Event Name:</strong>
+        @Model.EventName
+    </p>
+
+    <p>
+        <strong>Description:</strong>
+        @Model.Description
+    </p>
+
+    <p>
+        <strong>Event Date:</strong>
+        @Model.EventDate.ToShortDateString()
+    </p>
+
+    <p>
+        <strong>Venue:</strong>
+        @Model.Venue
+    </p>
+</div>
+
+<a asp-controller="Event" asp-action="Index">Back to Events</a>

@@ -11,9 +11,9 @@
     </div>
 
     <div>
-        <label asp-for="EmailAddress"></label>
-        <input asp-for="EmailAddress" />
-        <span asp-validation-for="EmailAddress"></span>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
     </div>
 
     <div>
@@ -23,22 +23,11 @@
     </div>
 
     <div>
-        <label asp-for="Event"></label>
-        <select asp-for="Event">
-            <option value="">-- Select Event --</option>
-            <option value="Technical Workshop">Technical Workshop</option>
-            <option value="Career Development Seminar">Career Development Seminar</option>
-            <option value="Coding Competition">Coding Competition</option>
-            <option value="Sports Event">Sports Event</option>
-            <option value="Cultural Festival">Cultural Festival</option>
+        <label asp-for="EventId"></label>
+        <select asp-for="EventId" asp-items="Model.Events">
+            <option value="0">-- Select Event --</option>
         </select>
-        <span asp-validation-for="Event"></span>
-    </div>
-
-    <div>
-        <label asp-for="RegistrationDate"></label>
-        <input asp-for="RegistrationDate" type="date" />
-        <span asp-validation-for="RegistrationDate"></span>
+        <span asp-validation-for="EventId"></span>
     </div>
 
     <div>
@@ -58,8 +47,8 @@
     </div>
 
     <div>
-        <label asp-for="AdditionalComments"></label>
-        <textarea asp-for="AdditionalComments"></textarea>
+        <label asp-for="Comments"></label>
+        <textarea asp-for="Comments"></textarea>
     </div>
 
     <button type="submit">Submit Registration</button>
