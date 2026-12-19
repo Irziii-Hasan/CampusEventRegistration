@@ -1,8 +1,10 @@
-﻿@model CampusEventRegistration.Models.Event
+﻿@model CampusEventRegistration.ViewModels.EventViewModel
 
 <h2>Edit Event</h2>
 
-<form asp-controller="Event" asp-action="Edit" method="post">
+<form asp-controller="Event" asp-action="Edit" asp-route-id="@Model.EventId" method="post">
+
+    <div asp-validation-summary="All"></div>
 
     <input type="hidden" asp-for="EventId" />
 
@@ -30,8 +32,18 @@
         <span asp-validation-for="Venue"></span>
     </div>
 
+    <div>
+        <label asp-for="AvailableSeats"></label>
+        <input asp-for="AvailableSeats" type="number" />
+        <span asp-validation-for="AvailableSeats"></span>
+    </div>
+
     <button type="submit">Save Changes</button>
 
 </form>
 
 <a asp-controller="Event" asp-action="Index">Back to Events</a>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,6 +1,7 @@
 ﻿
 using CampusEventRegistration.Data;
 using CampusEventRegistration.Models;
+using CampusEventRegistration.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -31,30 +32,49 @@ namespace CampusEventRegistration.Controllers
             if (eventItem == null)
                 return NotFound();
 
-            return View(eventItem);
+            var viewModel = new EventViewModel
+            {
+                EventId = eventItem.EventId,
+                EventName = eventItem.EventName,
+                Description = eventItem.Description,
+                EventDate = eventItem.EventDate,
+                Venue = eventItem.Venue,
+                AvailableSeats = eventItem.AvailableSeats
+            };
+
+            return View(viewModel);
         }
 
         // Show create form
         [HttpGet]
         public IActionResult Create()
         {
-            return View();
+            return View(new EventViewModel());
         }
 
         // Save new event
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Event eventItem)
+        public async Task<IActionResult> Create(EventViewModel viewModel)
         {
             if (ModelState.IsValid)
             {
+                var eventItem = new Event
+                {
+                    EventName = viewModel.EventName,
+                    Description = viewModel.Description,
+                    EventDate = viewModel.EventDate,
+                    Venue = viewModel.Venue,
+                    AvailableSeats = viewModel.AvailableSeats
+                };
+
                 _context.Events.Add(eventItem);
                 await _context.SaveChangesAsync();
-
+                TempData["SuccessMessage"] = "Event created successfully.";
                 return RedirectToAction(nameof(Index));
             }
 
-            return View(eventItem);
+            return View(viewModel);
         }
 
         // Show edit form
@@ -66,26 +86,46 @@ namespace CampusEventRegistration.Controllers
             if (eventItem == null)
                 return NotFound();
 
-            return View(eventItem);
+            var viewModel = new EventViewModel
+            {
+                EventId = eventItem.EventId,
+                EventName = eventItem.EventName,
+                Description = eventItem.Description,
+                EventDate = eventItem.EventDate,
+                Venue = eventItem.Venue,
+                AvailableSeats = eventItem.AvailableSeats
+            };
+
+            return View(viewModel);
         }
 
         // Save edited event
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Event eventItem)
+        public async Task<IActionResult> Edit(int id, EventViewModel viewModel)
         {
-            if (id != eventItem.EventId)
+            if (id != viewModel.EventId)
                 return BadRequest();
 
             if (ModelState.IsValid)
             {
-                _context.Events.Update(eventItem);
-                await _context.SaveChangesAsync();
+                var eventItem = await _context.Events.FindAsync(id);
 
+                if (eventItem == null)
+                    return NotFound();
+
+                eventItem.EventName = viewModel.EventName;
+                eventItem.Description = viewModel.Description;
+                eventItem.EventDate = viewModel.EventDate;
+                eventItem.Venue = viewModel.Venue;
+                eventItem.AvailableSeats = viewModel.AvailableSeats;
+
+                await _context.SaveChangesAsync();
+                TempData["SuccessMessage"] = "Event updated successfully.";
                 return RedirectToAction(nameof(Index));
             }
 
-            return View(eventItem);
+            return View(viewModel);
         }
 
         // Show delete confirmation
@@ -121,7 +161,7 @@ namespace CampusEventRegistration.Controllers
 
             _context.Events.Remove(eventItem);
             await _context.SaveChangesAsync();
-
+            TempData["SuccessMessage"] = "Event deleted successfully.";
             return RedirectToAction(nameof(Index));
         }
     }

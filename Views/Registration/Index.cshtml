@@ -1,6 +1,22 @@
 ﻿@model List<CampusEventRegistration.Models.EventRegistration>
 
 <h2>Campus Event Registrations</h2>
+@if (TempData["SuccessMessage"] != null)
+{
+    <p>@TempData["SuccessMessage"]</p>
+}
+
+<form asp-controller="Registration" asp-action="Export" method="get">
+    <label for="format">Export Registrations:</label>
+
+    <select id="format" name="format">
+        <option value="csv">CSV</option>
+        <option value="json">JSON</option>
+        <option value="xml">XML</option>
+    </select>
+
+    <button type="submit">Download</button>
+</form>
 
 <a asp-controller="Registration" asp-action="Create">Add Registration</a>
 

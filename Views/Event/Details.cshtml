@@ -1,32 +1,16 @@
-﻿@model CampusEventRegistration.Models.Event
+﻿@model CampusEventRegistration.ViewModels.EventViewModel
 
 <h2>Event Details</h2>
 
 <div>
-    <p>
-        <strong>Event ID:</strong>
-        @Model.EventId
-    </p>
-
-    <p>
-        <strong>Event Name:</strong>
-        @Model.EventName
-    </p>
-
-    <p>
-        <strong>Description:</strong>
-        @Model.Description
-    </p>
-
-    <p>
-        <strong>Event Date:</strong>
-        @Model.EventDate.ToShortDateString()
-    </p>
-
-    <p>
-        <strong>Venue:</strong>
-        @Model.Venue
-    </p>
+    <p><strong>Event ID:</strong> @Model.EventId</p>
+    <p><strong>Event Name:</strong> @Model.EventName</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><strong>Event Date:</strong> @Model.EventDate.ToShortDateString()</p>
+    <p><strong>Venue:</strong> @Model.Venue</p>
+    <p><strong>Available Seats:</strong> @Model.AvailableSeats</p>
 </div>
+
+<a asp-controller="Event" asp-action="Edit" asp-route-id="@Model.EventId">Edit</a>
 
 <a asp-controller="Event" asp-action="Index">Back to Events</a>
