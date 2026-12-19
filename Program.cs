@@ -23,21 +23,24 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
                     EventName = "Tech Conference",
                     Description = "A conference about modern technology.",
                     EventDate = new DateTime(2027, 3, 15),
-                    Venue = "Main Auditorium"
+                    Venue = "Main Auditorium",
+                    AvailableSeats = 100
                 },
                 new Event
                 {
                     EventName = "Career Fair",
                     Description = "A career fair for university students.",
                     EventDate = new DateTime(2027, 4, 10),
-                    Venue = "University Hall"
+                    Venue = "University Hall",
+                    AvailableSeats = 150
                 },
                 new Event
                 {
                     EventName = "Coding Workshop",
                     Description = "A programming workshop.",
                     EventDate = new DateTime(2027, 5, 20),
-                    Venue = "Computer Lab"
+                    Venue = "Computer Lab",
+                    AvailableSeats = 200
                 }
             };
 
@@ -65,21 +68,24 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
                     EventName = "Tech Conference",
                     Description = "A conference about modern technology.",
                     EventDate = new DateTime(2027, 3, 15),
-                    Venue = "Main Auditorium"
+                    Venue = "Main Auditorium",
+                    AvailableSeats = 100
                 },
                 new Event
                 {
                     EventName = "Career Fair",
                     Description = "A career fair for university students.",
                     EventDate = new DateTime(2027, 4, 10),
-                    Venue = "University Hall"
+                    Venue = "University Hall",
+                    AvailableSeats = 150
                 },
                 new Event
                 {
                     EventName = "Coding Workshop",
                     Description = "A programming workshop.",
                     EventDate = new DateTime(2027, 5, 20),
-                    Venue = "Computer Lab"
+                    Venue = "Computer Lab",
+                    AvailableSeats = 200
                 }
             };
 

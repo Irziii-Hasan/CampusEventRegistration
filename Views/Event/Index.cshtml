@@ -1,7 +1,10 @@
 ﻿@model List<CampusEventRegistration.Models.Event>
 
 <h2>Campus Events</h2>
-
+@if (TempData["SuccessMessage"] != null)
+{
+    <p>@TempData["SuccessMessage"]</p>
+}
 <a asp-controller="Event" asp-action="Create">Add New Event</a>
 
 @if (Model.Count == 0)

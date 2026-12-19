@@ -1,10 +1,13 @@
 ﻿
 using CampusEventRegistration.Data;
+using CampusEventRegistration.Exporters;
+using CampusEventRegistration.Interfaces;
 using CampusEventRegistration.Models;
 using CampusEventRegistration.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+
 
 namespace CampusEventRegistration.Controllers
 {
@@ -49,13 +52,13 @@ namespace CampusEventRegistration.Controllers
                     EventId = model.EventId,
                     NumberOfParticipants = model.NumberOfParticipants,
                     ParticipationType = model.ParticipationType,
-                    Comments = model.Comments
+                    Comments = model.Comments,
+                    RegistrationDate = DateTime.Now
                 };
 
                 _applicationDbContext.Registrations.Add(registration);
-
                 await _applicationDbContext.SaveChangesAsync();
-
+                TempData["SuccessMessage"] = "Registration created successfully.";
                 return RedirectToAction("Index");
             }
 
@@ -145,7 +148,7 @@ namespace CampusEventRegistration.Controllers
                 registration.Comments = model.Comments;
 
                 await _applicationDbContext.SaveChangesAsync();
-
+                TempData["SuccessMessage"] = "Registration updated successfully.";
                 return RedirectToAction("Index");
             }
 
@@ -197,7 +200,7 @@ namespace CampusEventRegistration.Controllers
             _applicationDbContext.Registrations.Remove(registration);
 
             await _applicationDbContext.SaveChangesAsync();
-
+            TempData["SuccessMessage"] = "Registration Deleted successfully.";
             return RedirectToAction("Index");
         }
 
@@ -211,5 +214,52 @@ namespace CampusEventRegistration.Controllers
                 })
                 .ToListAsync();
         }
+
+
+
+        public async Task<IActionResult> Export(string format)
+        {
+            try
+            {
+                var registrations = await _applicationDbContext.Registrations
+                    .Include(r => r.Event)
+                    .ToListAsync();
+
+                var (exporter, contentType, fileName) = GetExporter(format);
+
+                if (exporter == null)
+                {
+                    return BadRequest("Invalid export format.");
+                }
+
+                byte[] fileBytes = exporter.Export(registrations);
+
+                return File(fileBytes, contentType, fileName);
+            }
+            catch (Exception)
+            {
+                return Problem("An error occurred while exporting registrations. Please try again.");
+            }
+        }
+
+        private (IRegistrationExporter? exporter, string contentType, string fileName)
+            GetExporter(string format)
+        {
+            switch (format.ToLower())
+            {
+                case "csv":
+                    return (new CsvRegistrationExporter(), "text/csv", "registrations.csv");
+
+                case "json":
+                    return (new JsonRegistrationExporter(), "application/json", "registrations.json");
+
+                case "xml":
+                    return (new XmlRegistrationExporter(), "application/xml", "registrations.xml");
+
+                default:
+                    return (null, "", "");
+            }
+        }
+
     }
 }

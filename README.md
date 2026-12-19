@@ -1,93 +1,90 @@
 # Campus Event Registration Management System
 
 ## Project Overview
-An ASP.NET Core MVC web application for managing campus events and student registrations. This project uses Entity Framework Core with SQL Server to store and manage data persistently.
+Campus Event Registration Management System is an ASP.NET Core MVC web application developed to manage campus events and student registrations. It uses Entity Framework Core with SQL Server for database integration and supports CRUD operations for events and registrations.
+
+The project also provides CSV, JSON, and XML export functionality to download registration records from the database.
 
 ## Features
 
 ### Event Management
-- Create new campus events
-- View event details and event listings
-- Edit existing events
-- Delete events
-- Prevent deletion of events that have existing registrations
+- Create, view, update, and delete campus events.
+- Manage event name, description, date, venue, and available seats.
+- Validate event data.
+- Prevent deletion of events that have existing registrations.
 
 ### Registration Management
-- Register students for campus events
-- Retrieve events dynamically from the database using a dropdown
-- View registration details along with associated event information
-- Edit existing registrations
-- Cancel registrations with a confirmation page
-- View all registrations in a database-backed listing
+- Register students for campus events.
+- View registration details.
+- Edit and delete registrations.
+- Store registration date automatically.
+- Associate each registration with its respective event.
+- Validate registration information.
 
-### Database Integration
-- Entity Framework Core Code First approach
-- SQL Server database integration
-- One-to-Many relationship between Events and Registrations
-- Database migrations
-- Seed data for initial events
-- Asynchronous database operations
-- Registration records persist after application restart
+### Data Export
+- Export registration records in CSV format.
+- Export registration records in JSON format.
+- Export registration records in XML format.
+- Download exported files directly through the browser.
+- Export actual database records, including related event information.
 
-### Validation and Error Handling
-- Required field validation
-- Email format validation
-- Student name length validation
-- Participant count validation
-- Invalid ID handling
-- Missing record handling
+### Additional Features
+- Entity Framework Core database integration.
+- Event and Registration relationship.
+- Model and ViewModel validation.
+- Success messages for CRUD operations.
+- Exception handling during export operations.
+- Separate exporter classes using the `IRegistrationExporter` interface.
+- DTOs for structured export data.
 
 ## Technologies Used
 - C#
 - ASP.NET Core MVC
+- .NET 10
 - Entity Framework Core 10
-- SQL Server
+- Microsoft SQL Server
 - Razor Views
-- LINQ
-- Visual Studio
-
-## Database Setup
-
-1. Make sure SQL Server is installed and running.
-2. Update the connection string in `appsettings.json` if required.
-3. Open the Package Manager Console in Visual Studio.
-4. Run the following commands:
-
-```powershell
-Update-Database
-```
-
-If migrations are not available, create one first:
-
-```powershell
-Add-Migration InitialCreate
-Update-Database
-```
-
-## How to Run
-
-1. Clone or download the repository.
-2. Open the project in Visual Studio.
-3. Configure the SQL Server connection string.
-4. Apply the database migrations.
-5. Run the application using Visual Studio.
+- HTML
+- CSS
 
 ## Project Structure
 
-- `Controllers` - Handles application requests and CRUD operations
-- `Models` - Event and Registration entity classes
-- `ViewModels` - Registration form data and validation
-- `Data` - ApplicationDbContext
-- `Views` - Razor pages for event and registration management
-- `Migrations` - EF Core database migrations
+- `Controllers` – Handles HTTP requests and application logic.
+- `Models` – Contains Event and EventRegistration entities.
+- `ViewModels` – Contains ViewModels used by MVC views.
+- `Data` – Contains ApplicationDbContext and database configuration.
+- `Interfaces` – Contains the IRegistrationExporter interface.
+- `Exporters` – Contains CSV, JSON, and XML exporter implementations.
+- `DTOs` – Contains RegistrationExportDto for export data.
+- `Views` – Contains Razor views for Event and Registration management.
+- `Migrations` – Contains Entity Framework Core database migrations.
 
-## Learning Objectives
-- Implement database integration using Entity Framework Core
-- Understand Code First migrations
-- Apply One-to-Many relationships
-- Perform asynchronous CRUD operations
-- Use ViewModels and data validation
-- Build an ASP.NET Core MVC application connected to SQL Server
+## Database Setup
+
+1. Clone or download the project.
+2. Open the solution in Visual Studio.
+3. Update the connection string in `appsettings.json` according to your SQL Server configuration.
+4. Open Package Manager Console.
+5. Run the following command:
+
+   ```powershell
+   Update-Database
+   ```
+
+6. Run the application using Visual Studio.
+
+## How to Use
+
+1. Open the application.
+2. Create and manage campus events.
+3. Register students for available events.
+4. View, update, or delete registrations.
+5. Navigate to the Registration Index page.
+6. Select CSV, JSON, or XML from the export dropdown.
+7. Click Download to export registration records.
 
 ## Author
-CodeGirls .NET Training Assignment
+Irza Hasan
+
+## License
+This project was developed as part of a .NET development course assignment.

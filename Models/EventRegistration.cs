@@ -11,6 +11,7 @@ namespace CampusEventRegistration.Models
         public string ContactNumber { get; set; } = string.Empty;
         public int NumberOfParticipants { get; set; }
         public string ParticipationType { get; set; } = string.Empty;
+        public DateTime RegistrationDate { get; set; }
         public string? Comments { get; set; }
         public int EventId { get; set; }
         public Event Event { get; set; } = null;

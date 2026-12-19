@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CampusEventRegistration")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+87ce43bd4dbd789ce59e41181043e725c2a4e08e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b893d2775fe1b99e371ed482b0feadaff494f0ff")]
 [assembly: System.Reflection.AssemblyProductAttribute("CampusEventRegistration")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CampusEventRegistration")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

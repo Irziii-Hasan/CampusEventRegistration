@@ -11,6 +11,7 @@ namespace CampusEventRegistration.Models
         public string Description { get; set; } = string.Empty;
         public DateTime EventDate { get; set; }
         public string Venue { get; set; } = string.Empty;
+        public int AvailableSeats { get; set; }
         public List<EventRegistration>  Registrations { get; set; } = new List<EventRegistration>();
     }
 }
